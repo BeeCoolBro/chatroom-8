@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beeside Chatroom</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="container">
+    <h1>Beeside Chatroom</h1>
+    <input type="text" id="roomCode" maxlength="3" placeholder="Enter Room Code (3 digits)" />
+    <div class="buttons">
+      <button id="createBtn">Create</button>
+      <button id="joinBtn">Join</button>
+    </div>
+    <div id="chat" class="hidden">
+      <div id="messages"></div>
+      <input id="messageInput" placeholder="Type a message..." autocomplete="off" />
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+
+<canvas class="rain"></canvas>
+<script>
+const canvas = document.querySelector('canvas.rain');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+const drops = [];
+for (let i = 0; i < 600; i++) {
+    drops.push({x: Math.random()*width, y: Math.random()*height, l: Math.random()*30+10, s: Math.random()*3+2});
+}
+function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,width,height);
+    ctx.fillStyle = "rgba(0,255,255,0.6)";
+    for (let d of drops) ctx.fillRect(d.x,d.y,2,d.l);
+    for (let d of drops) {
+        d.y += d.s;
+        if (d.y > height) { d.y = -d.l; d.x = Math.random()*width; }
+    }
+    requestAnimationFrame(draw);
+}
+draw();
+window.addEventListener("resize", ()=>{
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
